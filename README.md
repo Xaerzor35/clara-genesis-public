@@ -4,11 +4,15 @@ Assistant personnel pour Windows (Electron + React), avec une IA **100 % locale*
 
 ## Prérequis
 - Windows 10 ou 11 (64 bits).
-- [Node.js](https://nodejs.org/) 20 ou plus récent, et Git.
+- [Node.js](https://nodejs.org/) 22 LTS ou plus récent, et [Git](https://git-scm.com/download/win).
 - [Strata](https://github.com/Niko1221/Strata) installée et ouverte, avec un modèle lancé. CLARA la trouve toute seule.
 - Une carte graphique de 8 Go est conseillée pour l'IA locale. Sans elle, Strata fonctionne, mais plus lentement.
 
 ## Installer et lancer
+
+> **Première installation ?** Suivez le guide pas à pas : **[INSTALLATION.md](INSTALLATION.md)** (outils, Strata, lancement, voix, téléphone, Telegram, Discord, dépannage, désinstallation).
+
+En bref, si Git, Node.js et Strata sont déjà installés :
 ```
 git clone <adresse-du-dépôt>
 cd clara-genesis

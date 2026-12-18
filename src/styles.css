@@ -3136,10 +3136,12 @@ html[data-soft='true'] .spin { animation-iteration-count: infinite !important; }
 .vwave i { width: 2px; height: 100%; border-radius: 2px; background: var(--orange); transform: scaleY(.25); transform-origin: center; transition: transform .08s linear; }
 .vplay:not(.live) .vwave i { opacity: .45; }
 /* Façon de répondre (barre de la discussion) */
-.reply-tune { position: relative; }
+/* Panneau calé sur la barre de la discussion : il ne déborde jamais de la carte (fenêtre étroite). */
+.thread-head { position: relative; }
+.reply-tune { position: static; }
 .reply-tune > summary { list-style: none; cursor: pointer; }
 .reply-tune > summary::-webkit-details-marker { display: none; }
-.rt-panel { position: absolute; z-index: 40; top: calc(100% + 8px); right: 0; width: 520px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid rgba(var(--accent-rgb), .35); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+.rt-panel { position: absolute; z-index: 40; top: calc(100% + 8px); right: 12px; width: min(520px, calc(100% - 24px)); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid rgba(var(--accent-rgb), .35); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
 .rt-panel fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 4px; align-content: start; }
 .rt-panel legend { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
 .rt-panel label { display: grid; gap: 1px; padding: 6px 8px; border-radius: 9px; cursor: pointer; border: 1px solid transparent; }
