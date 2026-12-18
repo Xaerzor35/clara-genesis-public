@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob: ws://127.0.0.1:5173 https://huggingface.co https://*.huggingface.co https://*.hf.co" />
+    <title>C.L.A.R.A Genesis</title>
+    <style>
+      /* Écran de démarrage, affiché avant le chargement du code. Les autres fenêtres (#quick, #bubble…) ne l'affichent pas. */
+      #splash { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #0b0e11; pointer-events: none; transition: opacity .3s; }
+      #splash.out { opacity: 0; }
+      #splash svg { filter: drop-shadow(0 0 14px rgba(255, 122, 0, .45)); }
+      #splash svg > * { stroke-dasharray: 1; animation: splash .7s cubic-bezier(.5, 0, .2, 1) both; }
+      #splash svg > :nth-child(2) { animation-delay: .12s; } #splash svg > :nth-child(3) { animation-delay: .24s; }
+      @keyframes splash { from { stroke-dashoffset: 1; opacity: 0; } to { stroke-dashoffset: 0; } }
+      @media (prefers-reduced-motion: reduce) { #splash svg > * { animation: none; } }
+      .win-mark:target ~ #splash { display: none; }
+    </style>
+  </head>
+  <body>
+    <i class="win-mark" id="quick"></i><i class="win-mark" id="dictate"></i><i class="win-mark" id="bubble"></i><i class="win-mark" id="captions"></i>
+    <div id="splash" aria-hidden="true"><svg width="112" height="112" viewBox="0 0 48 48" fill="none" stroke="#ff8a00" stroke-linecap="round"><circle cx="24" cy="24" r="17" stroke-width="2.2" pathLength="1" /><path d="M30.5 18a9 9 0 1 0 0 12" stroke="#ffb347" stroke-width="3.2" pathLength="1" /><path d="M24 1.5v6M24 40.5v6M1.5 24h6M40.5 24h6" stroke-width="2" pathLength="1" /></svg></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

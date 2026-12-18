@@ -1,0 +1,52 @@
+# Intégration continue : s'active dès que le projet est poussé sur GitHub.
+# Vérifie le code (ESLint), compile l'interface et lance les tests (unitaires + application Electron réelle).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Dépendances
+        run: npm ci
+
+      # npm ci ne télécharge pas toujours le binaire d'Electron (script d'installation non lancé) :
+      # on le récupère explicitement, sinon les tests de l'application échouent au lancement.
+      - name: Binaire Electron
+        run: node node_modules/electron/install.js
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Compilation de l'interface
+        run: npm run build
+
+      - name: Syntaxe du processus principal
+        shell: bash
+        run: for f in electron/*.cjs; do node --check "$f"; done
+
+      - name: Tests (unitaires + application Electron)
+        run: npx playwright test
+
+      - name: Rapport en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-report
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 7

@@ -1,0 +1,25 @@
+# Dépendances et productions
+node_modules/
+dist/
+release/
+# Moteur WASM de la voix : recopié depuis node_modules à chaque build (scripts/copy-ort.cjs)
+public/ort/
+# Tests
+test-results/
+playwright-report/
+# Divers
+*.log
+.DS_Store
+Thumbs.db
+# Secrets éventuels (certificat de signature, jetons)
+*.pfx
+*.p12
+.env
+
+# Guide PDF : fichiers produits par scripts/guide
+scripts/guide/guide.html
+scripts/guide/apercu/
+
+# Notes locales de Claude
+.claude/journal.md
+.claude/settings.local.json

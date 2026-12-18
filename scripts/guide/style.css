@@ -1,0 +1,56 @@
+@page { size: 297mm 210mm; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+:root { --o: #ff7a00; --od: #b84e00; --ink: #161c28; --mut: #566074; --line: #dfe3ea }
+body { font: 400 10.6pt/1.45 M, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact }
+a { color: inherit; text-decoration: none } u { text-decoration: none; font-weight: 650; color: var(--od) } strong { font-weight: 700 }
+.pg { position: relative; width: 297mm; height: 210mm; overflow: hidden; break-after: page; background: #fff }
+.pg:last-child { break-after: auto }
+.std { padding: 13mm 14mm 16mm }
+h2 { font-size: 23pt; font-weight: 750; letter-spacing: -.02em; line-height: 1.1 }
+h3 { font-size: 10.5pt; font-weight: 750; line-height: 1.25 }
+.intro { font-size: 11.5pt; color: var(--mut); margin: 2mm 0 6mm; max-width: 225mm }
+footer { position: absolute; left: 14mm; right: 14mm; bottom: 6.5mm; display: flex; gap: 6mm; font-size: 8pt; color: var(--mut) }
+footer a { margin-left: auto } footer b { color: var(--ink); font-weight: 750; min-width: 6mm; text-align: right }
+.cols { display: grid; grid-template-columns: 88mm 172mm; gap: 9mm }
+.two, .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm } .pair { gap: 7mm }
+.two h3 { margin-bottom: 2.5mm }
+.steps { list-style: none; display: grid; gap: 3.2mm }
+.steps li { display: grid; grid-template-columns: 6mm 1fr; gap: 3mm }
+.n, .mk { display: inline-grid; place-items: center; width: 5.4mm; height: 5.4mm; border-radius: 50%; background: var(--o); color: #1a0d00; font-weight: 800; font-size: 8.4pt; line-height: 1 }
+.n.in { width: 4.6mm; height: 4.6mm; font-size: 7pt; vertical-align: 0 }
+.mk { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 .6mm #fff }
+.tip { margin-top: 5mm; padding-left: 4mm; border-left: 1mm solid #00a7cc; color: #2b3547; font-size: 10pt }
+.sub { font-size: 8.8pt; color: var(--mut); margin-top: 3mm }
+.fig { position: relative; border-radius: 2.5mm; background: #0b0b0f; overflow: hidden } .fig img { position: absolute; max-width: none }
+.say { display: flex; align-items: center; gap: 5mm; margin-top: 5mm }
+.say > div { min-width: 0 } .say b { font-weight: 750; color: var(--od) } .say b { font-size: 11.5pt } .say p { font-size: 11.5pt; margin-top: .6mm }
+.face { flex: none; width: 27mm; height: 27mm; border-radius: 50%; background-size: auto 150%; box-shadow: 0 0 0 .7mm #fff, 0 0 0 1.3mm var(--o); margin: 1.4mm }
+table { width: 100%; border-collapse: collapse; font-size: 10pt }
+th { text-align: left; font-weight: 750; color: var(--od); padding: 0 3mm 2mm 0; border-bottom: .5mm solid var(--o) }
+td { padding: 2mm 3mm 2mm 0; border-bottom: .2mm solid var(--line); vertical-align: top } td:first-child { font-weight: 650 }
+.big td { padding: 2.7mm 4mm 2.7mm 0; font-size: 10.4pt }
+kbd { font: 700 8.2pt M; background: #eef1f6; border: .25mm solid #c3cad6; border-bottom-width: .6mm; border-radius: 1mm; padding: .3mm 1.6mm; white-space: nowrap }
+.obs { display: grid; grid-template-columns: repeat(4, 63mm); gap: 5.6mm } .ob h3 { margin: 4mm 0 1.5mm; font-size: 12pt } .ob p { color: #2b3547 }
+.wide { margin-top: 12mm }
+.grid3 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm 8mm } .grid3 > div { border-top: .5mm solid var(--o); padding-top: 2.5mm } .grid3 h3 { font-size: 11.5pt; margin-bottom: 1mm } .grid3 p { color: #2b3547; font-size: 10.2pt } .grid3 + .say { margin-top: 8mm }
+.pair .steps { margin-top: 4mm; gap: 1.8mm }
+.moods { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4.4mm 4mm } .moods img { width: 100%; height: 34mm; object-fit: cover; object-position: 50% 10%; border-radius: 2mm; display: block } .moods figcaption { font-size: 8.4pt; color: var(--mut); margin-top: 1.2mm } .moods b { display: block; color: var(--ink); font-size: 9.8pt; font-weight: 750 }
+.week { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7mm 6mm } .week > div { position: relative } .week img { width: 100%; height: 41mm; object-fit: cover; object-position: 50% 15%; border-radius: 2mm; display: block } .week .n { position: absolute; left: 3mm; top: 36.5mm; width: 9mm; height: 9mm; font-size: 12.5pt; box-shadow: 0 0 0 .8mm #fff } .week h3 { margin: 6mm 0 1mm; font-size: 12.5pt } .week p { color: #2b3547 }
+.tc { columns: 4; column-gap: 8mm } .tc section { break-inside: avoid; margin-bottom: 6mm } .tc h3 { display: flex; align-items: baseline; gap: 2mm; border-bottom: .5mm solid var(--o); padding-bottom: 1.5mm; margin-bottom: 2mm; font-size: 12pt } .tc i { font-style: normal; color: var(--od) } .tc span { margin-left: auto; font-weight: 500; color: var(--mut); padding-left: 2mm } .tc p { display: flex; font-size: 10.2pt; padding: 1.15mm 0 }
+/* Signature, couverture, chapitres */
+.cs { display: inline-flex; align-items: center; font: 300 1em M; color: #fff; letter-spacing: .04em; line-height: 1 } .cs svg { height: 1.04em; overflow: visible; stroke: var(--o) } .cs i { font-style: normal; color: var(--o) }
+.cover, .chap { background: #0b0b0f; color: #fff }
+.hero { position: absolute; right: 0; top: 0; width: 190mm; height: 210mm; background-size: cover; background-position: 40% 0;  }
+.cv { position: absolute; left: 20mm; top: 48mm; width: 125mm } .cv .cs { font-size: 43pt } .cv small { display: block; font: 400 10.5pt X; letter-spacing: .62em; color: var(--o); margin: 5mm 0 0 19mm }
+.cv h1 { font-size: 34pt; font-weight: 700; letter-spacing: -.02em; line-height: 1.08; margin-top: 23mm } .cv p { font-size: 13.5pt; line-height: 1.5; color: #d3d9e4; margin-top: 5mm; max-width: 92mm } .cv em { font-style: normal; display: block; margin-top: 26mm; color: #aab3c2; font-size: 10pt }
+.end .hero { background-position: 55% 0 }
+.ph { position: absolute; right: 0; top: 0; width: 200mm; height: 210mm; background-size: cover;  }
+.ct { position: absolute; left: 20mm; bottom: 26mm; width: 115mm } .num { font-size: 92pt; font-weight: 250; line-height: .9; color: var(--o); display: block } .ct h1 { font-size: 33pt; font-weight: 750; letter-spacing: -.02em; line-height: 1.08; margin-top: 6mm } .ct p { font-size: 13pt; color: #d3d9e4; margin-top: 4mm; max-width: 95mm }
+
+.hero::after, .ph::after { content: ''; position: absolute; inset: -1mm; background: linear-gradient(90deg, #0b0b0f 2%, rgba(11,11,15,.82) 14%, rgba(11,11,15,.25) 32%, transparent 45%) }
+.mk { box-shadow: 0 0 0 .5mm #fff }
+.fig .mk { width: 5mm; height: 5mm; font-size: 7.8pt }
+.cv h1 { max-width: 110mm }
+.tight td { padding: 1.55mm 4mm 1.55mm 0; font-size: 9.8pt; line-height: 1.35 } .tight + .say { margin-top: 2.5mm }
+
+.ph, .hero { height: 212mm; overflow: hidden } .ph::after, .hero::after { inset: 0 }
